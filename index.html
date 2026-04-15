@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classroom Tic-Tac-Toe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SCREEN 1: MAIN MENU -->
+  <div id="screen-menu" class="screen active">
+    <img src="mainmenu.png" class="bg-img" alt="Classroom Menu" />
+    <div class="menu-buttons">
+      <button class="chalk-btn" id="btn-play">PLAY</button>
+      <button class="chalk-btn" id="btn-credits">CREDITS</button>
+    </div>
+  </div>
+
+  <!-- SCREEN: CREDITS -->
+  <div id="screen-credits" class="screen">
+    <img src="1000063274.png" class="bg-img" alt="Classroom" />
+    <div class="credits-box">
+      <h2 class="credits-title">CREDITS</h2>
+      <div class="credits-names">
+        <p>chandrakanth(Developer)</p>
+        <p>Rehan(Designer)</p>
+        <p>Akshaya(Animater)</p>
+        <p>Sharanya(Debugger)</p>
+        <p>Anvesh(Tester)</p>
+      </div>
+      <button class="chalk-btn small" id="btn-credits-back">BACK</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: GAME BOARD -->
+  <div id="screen-game" class="screen">
+    <img src="gametic.png" class="bg-img" alt="Notebook Game Board" />
+    <div id="game-grid">
+      <div class="cell" data-index="0"></div>
+      <div class="cell" data-index="1"></div>
+      <div class="cell" data-index="2"></div>
+      <div class="cell" data-index="3"></div>
+      <div class="cell" data-index="4"></div>
+      <div class="cell" data-index="5"></div>
+      <div class="cell" data-index="6"></div>
+      <div class="cell" data-index="7"></div>
+      <div class="cell" data-index="8"></div>
+    </div>
+    <div id="turn-indicator">Player X's Turn</div>
+  </div>
+
+  <!-- SCREEN 3A: WIN -->
+  <div id="screen-win" class="screen">
+    <img src="win.png" class="bg-img" alt="Boy wins" />
+  </div>
+
+  <!-- SCREEN 3B: DRAW -->
+  <div id="screen-draw" class="screen">
+    <img src="draw.png" class="bg-img" alt="Draw reaction" />
+  </div>
+
+  <!-- SCREEN 4: DUSTER HIT -->
+  <div id="screen-duster" class="screen">
+    <img src="duster.png" class="bg-img" alt="Duster hits" />
+  </div>
+
+  <!-- SCREEN 4B: GET OUT -->
+  <div id="screen-getout" class="screen">
+    <img src="getout.png" class="bg-img" alt="get out" />
+  </div>
+
+  <!-- SCREEN 5: OUTSIDE / RESTART -->
+  <div id="screen-end" class="screen">
+    <img src="restart.png" class="bg-img" alt="Boys outside" />
+    <button class="chalk-btn end-btn" id="btn-restart">RESTART GAME</button>
+  </div>
+
+  <!-- MUSIC -->
+  <audio id="bg-music" src="Music.mp3" loop></audio>
+  <button id="music-btn" title="Toggle Music">🔊</button>
+
+  <script src="game.js"></script>
+</body>
+</html>

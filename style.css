@@ -1,0 +1,225 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #111;
+  font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
+}
+
+.screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.screen.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  pointer-events: all;
+}
+
+.bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.menu-buttons {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -52%);
+}
+
+.chalk-btn {
+  background: transparent;
+  border: 3px solid #fff;
+  color: #fff;
+  font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 900;
+  letter-spacing: 3px;
+  padding: 14px 60px;
+  cursor: pointer;
+  border-radius: 8px;
+  text-shadow: 0 0 8px rgba(255,255,255,0.6);
+  box-shadow: 0 0 12px rgba(255,255,255,0.25);
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  min-width: 220px;
+  text-align: center;
+}
+
+.chalk-btn:hover {
+  background: rgba(255,255,255,0.18);
+  box-shadow: 0 0 24px rgba(255,255,255,0.5);
+}
+
+.chalk-btn.small {
+  font-size: 1rem;
+  padding: 10px 36px;
+  min-width: 120px;
+}
+
+.credits-box {
+  position: absolute;
+  z-index: 10;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -52%);
+  background: rgba(0,0,0,0.72);
+  border: 3px solid #fff;
+  border-radius: 12px;
+  padding: 36px 54px;
+  text-align: center;
+  min-width: 320px;
+}
+
+.credits-title {
+  color: #fff;
+  font-size: 2rem;
+  letter-spacing: 6px;
+  margin-bottom: 24px;
+  text-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+.credits-names p {
+  color: #e8e8e8;
+  font-size: 1.1rem;
+  line-height: 2.2;
+  min-height: 1.8em;
+  letter-spacing: 1px;
+}
+
+.credits-names p::before {
+  content: '★ ';
+  opacity: 0.6;
+}
+
+#screen-game {
+  position: fixed;
+  inset: 0;
+}
+
+#game-grid {
+  position: absolute;
+  z-index: 10;
+  left: 30%;
+  top: 11%;
+  width: 42%;
+  height: 62%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0;
+}
+
+.cell {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(2rem, 7vw, 5rem);
+  font-weight: 900;
+  color: #1a1a1a;
+  user-select: none;
+  transition: background 0.1s;
+  border-radius: 4px;
+}
+
+.cell:hover {
+  background: rgba(0,0,0,0.07);
+}
+
+.cell.X-mark {
+  color: #c0392b;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+}
+
+.cell.O-mark {
+  color: #2471a3;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+}
+
+#turn-indicator {
+  position: absolute;
+  z-index: 10;
+  bottom: 14%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.72);
+  color: #fff;
+  font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
+  font-size: clamp(0.9rem, 2.5vw, 1.4rem);
+  padding: 8px 28px;
+  border-radius: 8px;
+  border: 2px solid #fff;
+  letter-spacing: 2px;
+  pointer-events: none;
+}
+
+.end-btn {
+  position: absolute;
+  z-index: 10;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255,255,255,0.95);
+  color: #111;
+  border-color: #111;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.end-btn:hover {
+  background: #f0f0f0;
+  box-shadow: 0 0 24px rgba(0,0,0,0.4);
+}
+
+#music-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 9999;
+  background: rgba(0,0,0,0.65);
+  border: 2px solid rgba(255,255,255,0.8);
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.15s;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+
+#music-btn:hover {
+  background: rgba(255,255,255,0.2);
+  transform: scale(1.1);
+}
+
+#music-btn.muted {
+  opacity: 0.6;
+}
